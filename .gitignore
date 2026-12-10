@@ -1,0 +1,10 @@
+/target
+/web/node_modules
+/web/dist/*
+!/web/dist/.gitkeep
+/dist
+*.spk
+/data
+/config.toml
+/dev-*
+.DS_Store

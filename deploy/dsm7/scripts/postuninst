@@ -1,0 +1,8 @@
+#!/bin/sh
+if [ -f /etc/systemd/system/3pon-sslsync-root.service ]; then
+  systemctl stop 3pon-sslsync-root.service 2>/dev/null || true
+  systemctl disable 3pon-sslsync-root.service 2>/dev/null || true
+  rm -f /etc/systemd/system/3pon-sslsync-root.service
+  systemctl daemon-reload 2>/dev/null || true
+fi
+exit 0

@@ -1,0 +1,74 @@
+[package]
+name = "threepon-sslsync"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Decentralized Mesh SSL certificate synchronizer with dual post-quantum hybrid cryptography over HTTP"
+
+[[bin]]
+name = "3pon-sslsync"
+path = "src/main.rs"
+
+[lib]
+name = "threepon_sslsync"
+path = "src/lib.rs"
+
+[dependencies]
+# Async runtime & HTTP server/client (zero OpenSSL)
+tokio = { version = "1.42", features = ["full"] }
+axum = { version = "0.8", features = ["json", "macros"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+
+# Serialization, Config & CLI
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+clap = { version = "4.5", features = ["derive", "env"] }
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.22"
+hex = "0.4"
+data-encoding = "2.6"
+
+# Dual Post-Quantum + Classical Cryptography (100% Pure Rust, zero OpenSSL)
+fips203 = { version = "0.5", default-features = false, features = ["default-rng", "ml-kem-768"] }
+fips204 = { version = "0.5", default-features = false, features = ["default-rng", "ml-dsa-65"] }
+x25519-dalek = { version = "2.0", features = ["static_secrets"] }
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+aes-gcm = "0.10"
+hkdf = "0.12"
+sha1 = "0.10"
+sha2 = "0.10"
+hmac = "0.12"
+rand = "0.8"
+argon2 = "0.5"
+subtle = "2.6"
+qrcode = { version = "0.15", default-features = false, features = ["svg"] }
+
+# X.509 Certificate Parsing & Test/Mock Generation
+x509-parser = "0.16"
+pem = "3.0"
+rcgen = "0.13"
+
+# Embedded SQLite (bundled for zero-dependency deployment on Ubuntu & DS920+)
+rusqlite = { version = "0.32", features = ["bundled", "chrono"] }
+
+# Embedded Vue 3 Frontend
+rust-embed = "8.5"
+mime_guess = "2.0"
+
+# Diagnostics & Utilities
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+hostname = "0.4"
+
+[dev-dependencies]
+tempfile = "3.14"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

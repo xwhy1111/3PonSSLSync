@@ -1,0 +1,496 @@
+/*
+ * 3PonSSLSync Design Tokens & Desktop Workbench System
+ * Aligned with 莱利洗护工作台 (Xilaili Workbench) Finnish Green (#009881)
+ * Fusing Apple HIG, IBM Carbon, Alipay Design, and WeUI restraint:
+ * - Finnish Green #009881 palette with cool mint-neutral #F4F7F6 canvas & #DCE7E3 hairlines
+ * - Zero thick left accent bars, zero oversized radii, zero heavy drop shadows
+ * - Desktop-first compact density & tabular monospace technical metrics
+ */
+
+:root {
+  color-scheme: light;
+
+  --bg-canvas: #f4f7f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fbfa;
+  --bg-hover: #eef5f3;
+  --bg-active: #e2f5f1;
+
+  --border-hairline: #dce7e3;
+  --border-strong: #c4d6d0;
+  --border-selected: #92c8be;
+
+  --text-primary: #15221f;
+  --text-secondary: #465853;
+  --text-tertiary: #66746f;
+  --text-inverse: #ffffff;
+
+  /* Finnish Green (洗莱利主题色 芬兰绿) */
+  --accent: #009881;
+  --accent-hover: #007b69;
+  --accent-text: #006b5b;
+  --accent-subtle: #e2f5f1;
+
+  --status-ok: #137b4b;
+  --status-ok-bg: #e1f5e9;
+  --status-warn: #a96c18;
+  --status-warn-bg: #fff3d6;
+  --status-err: #c43b3b;
+  --status-err-bg: #fdeaea;
+  --status-muted: #8b9a95;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+
+  --sidebar-width: 216px;
+  --topbar-height: 62px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "SF Mono", Consolas, "Cascadia Mono", ui-monospace, Menlo, monospace;
+
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-hover);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 13px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Desktop Controls (Xilaili Workbench Crisp 1px Hairline Style) --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-danger {
+  color: var(--status-err);
+  border-color: #f3c4c4;
+  background: var(--bg-surface);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--status-err-bg);
+  border-color: var(--status-err);
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-hover);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.action-link:hover {
+  color: var(--accent);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.textarea {
+  height: auto;
+  min-height: 76px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 152, 129, 0.14);
+}
+
+/* Segmented Control (Apple HIG + Finnish Green) */
+.segmented {
+  display: inline-flex;
+  background: #eaf0ee;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  gap: 2px;
+}
+
+.segmented button {
+  height: 28px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.segmented button.active {
+  background: var(--bg-surface);
+  border-color: var(--border-hairline);
+  color: var(--accent-text);
+}
+
+/* --- Enterprise Data Tables (Xilaili Workbench + Carbon Grid) --- */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--bg-surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table th {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.data-table td {
+  height: 44px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.data-table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.data-table tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
+.data-table tbody tr.clickable {
+  cursor: pointer;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* --- L2 Underline Tabs --- */
+.tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.tab-btn {
+  position: relative;
+  height: 40px;
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.tab-count {
+  font-size: 11px;
+  padding: 0 6px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 999px;
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-btn.active .tab-count {
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+}
+
+/* --- Key-Value Metadata List --- */
+.kv-list {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  background: var(--bg-surface);
+}
+
+.kv-row {
+  display: contents;
+}
+
+.kv-label,
+.kv-value {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+  min-width: 0;
+}
+
+.kv-label {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  background: var(--bg-subtle);
+}
+
+.kv-value {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* --- Form Rows --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* --- Subtle Tag / Pill Count (Xilaili 浅色小圆标) --- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tag-blue,
+.tag-accent {
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+}
+
+.tag-green {
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+}
+
+.tag-amber {
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+}
+
+.tag-red {
+  background: var(--status-err-bg);
+  color: var(--status-err);
+}
+
+/* --- Structural Panes (Hairline Surface, No Heavy Stroked Cards) --- */
+.pane {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.pane-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* --- Compact Inline Notice Bar (Matches Xilaili 浅色底+1px细边) --- */
+.notice-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.notice-err {
+  background: var(--status-err-bg);
+  color: var(--status-err);
+}
+
+.notice-ok {
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+}
+
+.notice-warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+}
+
+.empty-cell {
+  padding: 32px 16px !important;
+  text-align: center;
+  color: var(--text-tertiary);
+}

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build Vue 3 Console
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Unit & Mesh E2E Tests
+        run: cargo test --locked
+
+      - name: Build Release Binary
+        run: cargo build --release --locked
+
+      - name: Validate DSM 7 SPK Packaging
+        run: |
+          ./deploy/dsm7/build-spk.sh ./target/release/3pon-sslsync "x86_64" "0.1.0-ci"
+          tar -tf dist/3PonSSLSync-0.1.0-ci-x86_64.spk

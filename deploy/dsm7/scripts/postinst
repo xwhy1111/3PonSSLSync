@@ -1,0 +1,5 @@
+#!/bin/sh
+TARGET="/var/packages/3PonSSLSync/target"
+mkdir -p "$TARGET/data/backups"
+chmod 755 "$TARGET/3pon-sslsync" "$TARGET/grant-root.sh" 2>/dev/null || true
+exit 0

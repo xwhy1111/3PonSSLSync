@@ -1,0 +1,45 @@
+#!/bin/sh
+PKG_NAME="3PonSSLSync"
+TARGET="/var/packages/${PKG_NAME}/target"
+BIN="${TARGET}/3pon-sslsync"
+PID_FILE="${TARGET}/data/3pon-sslsync.pid"
+ROOT_UNIT="3pon-sslsync-root.service"
+
+is_root_unit_active() {
+  [ -f "/etc/systemd/system/${ROOT_UNIT}" ] && systemctl is-active --quiet "${ROOT_UNIT}" 2>/dev/null
+}
+
+case "$1" in
+  start)
+    if is_root_unit_active; then
+      exit 0
+    fi
+    if [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+      exit 0
+    fi
+    mkdir -p "${TARGET}/data/backups"
+    nohup "$BIN" --dir "$TARGET" --adapter dsm7 >/dev/null 2>&1 &
+    echo $! > "$PID_FILE"
+    exit 0
+    ;;
+  stop)
+    if [ -f "$PID_FILE" ]; then
+      PID="$(cat "$PID_FILE")"
+      kill "$PID" 2>/dev/null || true
+      rm -f "$PID_FILE"
+    fi
+    exit 0
+    ;;
+  status)
+    if is_root_unit_active; then
+      exit 0
+    fi
+    if [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+      exit 0
+    fi
+    exit 3
+    ;;
+  *)
+    exit 1
+    ;;
+esac

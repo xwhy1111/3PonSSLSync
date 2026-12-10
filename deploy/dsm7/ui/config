@@ -1,0 +1,15 @@
+{
+  ".url": {
+    "SYNO.SDS.ThreePonSSLSync": {
+      "type": "url",
+      "allUsers": false,
+      "title": "3PonSSLSync",
+      "desc": "Mesh SSL Sync",
+      "icon": "images/icon_{0}.png",
+      "protocol": "http",
+      "port": "8049",
+      "url": "/",
+      "grantPrivilege": "admin"
+    }
+  }
+}
