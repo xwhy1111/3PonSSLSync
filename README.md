@@ -3,7 +3,7 @@
   <h1>3PonSSLSync</h1>
   <p><strong>去中心化 Mesh SSL 证书同步工具 · 纯 HTTP 通道抗量子双重加密</strong></p>
   <p>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-009881.svg" alt="License: MIT" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-009881.svg" alt="License: GPL-3.0" /></a>
     <img src="https://img.shields.io/badge/Rust-2021-15221F.svg?logo=rust" alt="Rust" />
     <img src="https://img.shields.io/badge/Vue-3.5-009881.svg?logo=vuedotjs" alt="Vue 3" />
     <img src="https://img.shields.io/badge/PQC-ML--KEM--768%20%2B%20ML--DSA--65-007B69.svg" alt="Post-Quantum" />
@@ -114,7 +114,7 @@ flowchart LR
 ```text
 3PonSSLSync/
 ├── Cargo.toml                   # 单 Rust 工程配置
-├── LICENSE                      # MIT 开源协议
+├── LICENSE                      # GPL-3.0 开源协议
 ├── src/
 │   ├── main.rs                  # 入口与服务启动
 │   ├── config.rs                # config.toml 与 CLI 参数（默认端口 8048）
@@ -207,4 +207,4 @@ sudo ./deploy/ubuntu/install.sh ./target/x86_64-unknown-linux-musl/release/3pon-
 
 ## 开源协议
 
-本项目基于 [MIT License](LICENSE) 开源，允许自由使用、修改与分发。
+本项目基于 [GNU General Public License v3.0 (GPL-3.0)](LICENSE) 开源。任何修改与衍生作品在分发时均须遵循相同的 GPL-3.0 协议并公开对应源代码。
